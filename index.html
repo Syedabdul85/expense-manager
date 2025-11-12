@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense & Budget Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>💰 Expense & Budget Manager</h1>
+      <p>Track your expenses and manage your budget efficiently</p>
+    </header>
+
+    <nav class="nav-tabs">
+      <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+      <button class="nav-btn" data-tab="expenses">Expenses</button>
+      <button class="nav-btn" data-tab="income">Income</button>
+      <button class="nav-btn" data-tab="budgets">Budgets</button>
+      <button class="nav-btn" data-tab="analytics">Analytics</button>
+    </nav>
+
+    <!-- Dashboard Tab -->
+    <div id="dashboard" class="tab-content active">
+      <div class="summary-cards">
+        <div class="card card-income">
+          <div class="card-icon">📈</div>
+          <div class="card-content">
+            <h3>Total Income</h3>
+            <p class="amount" id="totalIncome">$0.00</p>
+          </div>
+        </div>
+        <div class="card card-expense">
+          <div class="card-icon">📉</div>
+          <div class="card-content">
+            <h3>Total Expenses</h3>
+            <p class="amount" id="totalExpense">$0.00</p>
+          </div>
+        </div>
+        <div class="card card-balance">
+          <div class="card-icon">💳</div>
+          <div class="card-content">
+            <h3>Balance</h3>
+            <p class="amount" id="balance">$0.00</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="recent-section">
+          <h2>Recent Expenses</h2>
+          <div id="recentExpenses" class="expense-list"></div>
+        </div>
+        <div class="budget-status-section">
+          <h2>Budget Status</h2>
+          <div id="budgetStatus" class="budget-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expenses Tab -->
+    <div id="expenses" class="tab-content">
+      <div class="section">
+        <h2>Add New Expense</h2>
+        <form id="expenseForm" class="form">
+          <div class="form-row">
+            <input type="text" id="expCategory" placeholder="Category (e.g., Food, Transport)" required>
+            <input type="number" id="expAmount" placeholder="Amount" step="0.01" required>
+          </div>
+          <div class="form-row">
+            <input type="date" id="expDate" required>
+            <select id="expPaymentMethod">
+              <option value="Cash">Cash</option>
+              <option value="Credit Card">Credit Card</option>
+              <option value="Debit Card">Debit Card</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+            </select>
+          </div>
+          <input type="text" id="expDescription" placeholder="Description (optional)">
+          <button type="submit" class="btn btn-primary">Add Expense</button>
+        </form>
+      </div>
+
+      <div class="section">
+        <h2>Expenses List</h2>
+        <div class="filter-bar">
+          <input type="text" id="categoryFilter" placeholder="Filter by category...">
+          <button id="clearFilterBtn" class="btn btn-secondary">Clear</button>
+        </div>
+        <div id="expensesList" class="expense-list"></div>
+      </div>
+    </div>
+
+    <!-- Income Tab -->
+    <div id="income" class="tab-content">
+      <div class="section">
+        <h2>Add New Income</h2>
+        <form id="incomeForm" class="form">
+          <div class="form-row">
+            <input type="text" id="incSource" placeholder="Source (e.g., Salary, Freelance)" required>
+            <input type="number" id="incAmount" placeholder="Amount" step="0.01" required>
+          </div>
+          <div class="form-row">
+            <input type="date" id="incDate" required>
+          </div>
+          <input type="text" id="incDescription" placeholder="Description (optional)">
+          <button type="submit" class="btn btn-primary">Add Income</button>
+        </form>
+      </div>
+
+      <div class="section">
+        <h2>Income List</h2>
+        <div id="incomeList" class="income-list"></div>
+      </div>
+    </div>
+
+    <!-- Budgets Tab -->
+    <div id="budgets" class="tab-content">
+      <div class="section">
+        <h2>Create Budget</h2>
+        <form id="budgetForm" class="form">
+          <div class="form-row">
+            <input type="text" id="budCategory" placeholder="Category" required>
+            <input type="number" id="budLimit" placeholder="Budget Limit" step="0.01" required>
+          </div>
+          <button type="submit" class="btn btn-primary">Create Budget</button>
+        </form>
+      </div>
+
+      <div class="section">
+        <h2>Budget Overview</h2>
+        <div id="budgetsList" class="budget-list"></div>
+      </div>
+    </div>
+
+    <!-- Analytics Tab -->
+    <div id="analytics" class="tab-content">
+      <div class="section">
+        <h2>Expense Breakdown by Category</h2>
+        <canvas id="expenseChart"></canvas>
+      </div>
+      <div class="section">
+        <h2>Monthly Expense Trend</h2>
+        <div id="monthlyChart"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
